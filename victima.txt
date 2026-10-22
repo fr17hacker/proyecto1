@@ -1,12 +1,1 @@
-lista de victimas
-nombre:fledy jean
-email:diaasombroso@gmail.com
-contrasena:dia123asombroso...A
-pais: haiti
-ciudad:mombin-crochu
 
-nombre:cliff hyppolyte
-email: cliff509hyppolyte@gmail.com
-contrasena: 123456789
-pais : brasil
-ciudad :brasilia
