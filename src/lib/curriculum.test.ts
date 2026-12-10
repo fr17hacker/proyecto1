@@ -37,8 +37,8 @@ describe('bibliothèque de cours', () => {
       expect(lesson.quiz.length).toBeGreaterThanOrEqual(1);
       for (const question of lesson.quiz) {
         expect(question.choices.length).toBeGreaterThanOrEqual(2);
-        expect(question.correctIndex).toBeGreaterThanOrEqual(0);
-        expect(question.correctIndex).toBeLessThan(question.choices.length);
+        expect(question.answer).toBeGreaterThanOrEqual(0);
+        expect(question.answer).toBeLessThan(question.choices.length);
         expect(question.explanation.length).toBeGreaterThan(0);
       }
     }
