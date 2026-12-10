@@ -18,7 +18,7 @@ export const LEVEL_14: Lesson[] = [
     title: 'Enthalpie et calorimétrie',
     summary: 'Chaleur échangée à pression constante, loi de Hess.',
     duration: 18,
-    prerequisites: ['n6-stoechiometrie'],
+    prerequisites: ['n6-conversions'],
     objectives: [
       'Distinguer exothermique et endothermique',
       'Calculer une enthalpie de réaction',
@@ -895,7 +895,7 @@ export const LEVEL_19: Lesson[] = [
     title: 'Fondements quantiques de l’atome',
     summary: 'Quantification, fonction d’onde, orbitales.',
     duration: 20,
-    prerequisites: ['n2-configuration'],
+    prerequisites: ['n2-configuration-electronique'],
     objectives: [
       'Interpréter la fonction d’onde',
       'Relier nombres quantiques et orbitales',
