@@ -135,7 +135,7 @@ function Sketch({ report }: { report: StructureReport }) {
 function ReportView({ report }: { report: StructureReport }) {
   if (!report.ok) {
     return (
-      <Notice kind="erreur" title="Structure non prise en charge">
+      <Notice kind="danger" title="Structure non prise en charge">
         {report.message ?? 'Cette structure sort du périmètre du moteur.'}
         {report.notes.length > 0 && (
           <ul className="variables">
