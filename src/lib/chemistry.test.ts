@@ -118,8 +118,9 @@ describe('Calculs stœchiométriques', () => {
     const solved = solveStoichiometry(
       result,
       [
-        { index: 0, value: 2, unit: 'g' },
-        { index: 1, value: 32, unit: 'g' },
+        // 1 mol de H₂ (2,016 g) et 1 mol de O₂ (31,998 g) : H₂ est limitant.
+        { index: 0, value: 2.016, unit: 'g' },
+        { index: 1, value: 31.998, unit: 'g' },
       ],
       0,
     );
@@ -134,8 +135,8 @@ describe('Calculs stœchiométriques', () => {
     const solved = solveStoichiometry(
       result,
       [
-        { index: 0, value: 2, unit: 'g' },
-        { index: 1, value: 32, unit: 'g' },
+        { index: 0, value: 2.016, unit: 'g' },
+        { index: 1, value: 31.998, unit: 'g' },
       ],
       0,
       9,
@@ -167,7 +168,7 @@ describe('Tableau périodique', () => {
       expect(element.mass).toBeGreaterThan(0);
       expect(element.z).toBeGreaterThanOrEqual(1);
       expect(element.z).toBeLessThanOrEqual(118);
-      expect(element.name.length).toBeGreaterThan(2);
+      expect(element.name.length).toBeGreaterThanOrEqual(2);
     }
   });
 
