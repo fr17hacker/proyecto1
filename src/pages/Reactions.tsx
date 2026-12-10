@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../state';
 import { balanceEquation } from '../lib/balance';
-import { analyzeFormula, parseEquation, compositionOf, formulaToUnicode } from '../lib/formula';
+import { parseEquation, compositionOf, formulaToUnicode } from '../lib/formula';
 import { describeSpecies, stateLabel } from '../lib/nomenclature';
 import { elementName, getElement } from '../lib/elements';
 import { recognizeEquation } from '../lib/ocr';
@@ -353,7 +353,7 @@ export default function Reactions() {
                 const info = describeSpecies(species.formula, species.counts);
                 const rows = compositionOf(species.counts);
                 return (
-                  <div className="card inner" key={`${species.formula}-${species.raw}`}>
+                  <div className="card inner" key={species.formula}>
                     <div className="card-head">
                       <h3>
                         <Formula value={species.formula} />

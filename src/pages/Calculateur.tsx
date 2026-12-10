@@ -5,7 +5,6 @@ import {
   dilution,
   frNumber,
   gasVolume,
-  massFromMoles,
   massPercent,
   molarMassSteps,
   molesFromConcentration,
@@ -183,7 +182,7 @@ export default function Calculateur() {
       balance,
       valid,
       targetIndex,
-      actual !== null && Number.isFinite(actual) && actual > 0 ? actual : null,
+      actual !== null && Number.isFinite(actual) && actual > 0 ? actual : undefined,
     );
   }, [balance, amounts, targetIndex, actualMass]);
 

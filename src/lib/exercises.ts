@@ -582,7 +582,7 @@ function moleculeExercise(rand: () => number, difficulty: Difficulty, index: num
 /* Vérification des réponses                                          */
 /* ------------------------------------------------------------------ */
 
-function normalizeText(value: string): string {
+export function normalizeText(value: string): string {
   return value
     .toLowerCase()
     .normalize('NFD')

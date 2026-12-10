@@ -277,7 +277,7 @@ function configToString(subs: Subshell[]): string {
   return subs.map((s) => `${s.label}${s.electrons}`).join(' ');
 }
 
-function shortConfig(symbol: string, z: number, subs: Subshell[]): string {
+function shortConfig(_symbol: string, z: number, subs: Subshell[]): string {
   const core = [...NOBLE_GASES].reverse().find((n) => n < z);
   if (!core) return configToString(subs);
   const coreElement = ELEMENTS_RAW.find((e) => e.z === core);
@@ -300,7 +300,7 @@ function shellDistribution(subs: Subshell[]): number[] {
   return shells.map((v) => v ?? 0);
 }
 
-function blockOf(group: number, period: number, z: number): 's' | 'p' | 'd' | 'f' {
+function blockOf(group: number, _period: number, z: number): 's' | 'p' | 'd' | 'f' {
   if ((z >= 57 && z <= 71) || (z >= 89 && z <= 103)) return 'f';
   if (group <= 2) return 's';
   if (group >= 13) return 'p';

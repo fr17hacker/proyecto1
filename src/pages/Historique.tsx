@@ -117,7 +117,9 @@ export default function Historique() {
                       <button
                         type="button"
                         className="btn small danger"
-                        onClick={() => void handleDelete(entry.id)}
+                        onClick={() => {
+                          if (entry.id !== undefined) void handleDelete(entry.id);
+                        }}
                         aria-label={`Supprimer ${entry.title}`}
                       >
                         Supprimer

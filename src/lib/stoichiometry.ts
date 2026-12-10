@@ -314,10 +314,10 @@ export function solveStoichiometry(
 ): StoichiometryResult {
   const steps: CalcStep[] = [];
   if (!balance.ok || balance.reactants.length === 0 || balance.products.length === 0) {
-    return { ok: false, steps, error: "Équilibrez d'abord une équation valide." };
+    return { ok: false, steps, excess: [], error: "Équilibrez d'abord une équation valide." };
   }
   if (amounts.length === 0) {
-    return { ok: false, steps, error: 'Indiquez la quantité d’au moins un réactif.' };
+    return { ok: false, steps, excess: [], error: 'Indiquez la quantité d’au moins un réactif.' };
   }
 
   steps.push({
@@ -359,7 +359,7 @@ export function solveStoichiometry(
 
   const product = balance.products[targetProductIndex];
   if (!product) {
-    return { ok: false, steps, error: 'Sélectionnez un produit de la réaction.' };
+    return { ok: false, steps, excess: [], error: 'Sélectionnez un produit de la réaction.' };
   }
   const productName = describeSpecies(product.formula, product.counts).name;
   const productMoles = product.coefficient * limiting.ratio;
@@ -402,7 +402,6 @@ export function solveStoichiometry(
   if (excess.length > 0) {
     steps.push({
       label: '7. Réactif(s) en excès',
-      list: undefined,
       note: excess
         .map(
           (e) =>

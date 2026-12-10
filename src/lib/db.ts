@@ -31,6 +31,7 @@ export interface Progress {
   totalExercises: number;
   correctExercises: number;
   streak: number;
+  bestStreak: number;
   lastActivity?: number;
   byType: Record<string, ExerciseStat>;
   lessonsRead: string[];
@@ -97,6 +98,7 @@ export const EMPTY_PROGRESS: Progress = {
   totalExercises: 0,
   correctExercises: 0,
   streak: 0,
+  bestStreak: 0,
   byType: {},
   lessonsRead: [],
 };
@@ -170,15 +172,28 @@ export async function deleteHistoryEntry(id: number): Promise<void> {
   });
 }
 
+/** Complète les enregistrements plus anciens avec les champs ajoutés depuis. */
+function normalizeProgress(stored: Progress | undefined): Progress {
+  if (!stored) return { ...EMPTY_PROGRESS };
+  return {
+    ...EMPTY_PROGRESS,
+    ...stored,
+    streak: stored.streak ?? 0,
+    bestStreak: Math.max(stored.bestStreak ?? 0, stored.streak ?? 0),
+    byType: stored.byType ?? {},
+    lessonsRead: stored.lessonsRead ?? [],
+  };
+}
+
 export async function getProgress(): Promise<Progress> {
   const db = await openDatabase();
   if (!db) {
-    return readLocal<Progress>(LS_PROGRESS, EMPTY_PROGRESS);
+    return normalizeProgress(readLocal<Progress>(LS_PROGRESS, EMPTY_PROGRESS));
   }
   return new Promise((resolve) => {
     const tx = db.transaction(STORE_PROGRESS, 'readonly');
     const request = tx.objectStore(STORE_PROGRESS).get('global');
-    request.onsuccess = () => resolve((request.result?.value as Progress) ?? EMPTY_PROGRESS);
+    request.onsuccess = () => resolve(normalizeProgress(request.result?.value as Progress | undefined));
     request.onerror = () => resolve(EMPTY_PROGRESS);
   });
 }
@@ -204,11 +219,13 @@ export async function recordExerciseResult(
 ): Promise<Progress> {
   const progress = await getProgress();
   const stat = progress.byType[type] ?? { attempts: 0, correct: 0, lastPlayed: 0 };
+  const streak = correct ? progress.streak + 1 : 0;
   const updated: Progress = {
     ...progress,
     totalExercises: progress.totalExercises + 1,
     correctExercises: progress.correctExercises + (correct ? 1 : 0),
-    streak: correct ? progress.streak + 1 : 0,
+    streak,
+    bestStreak: Math.max(progress.bestStreak ?? 0, streak),
     lastActivity: Date.now(),
     byType: {
       ...progress.byType,

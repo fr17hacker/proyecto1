@@ -4,7 +4,7 @@ import { parseEquation } from '../lib/formula';
 import { balanceEquation } from '../lib/balance';
 import { REACTION_EXAMPLES } from '../lib/reactions';
 import { atomColor } from '../lib/elements';
-import Molecule2D from '../components/Molecule2D';
+import { Molecule2D } from '../components/Molecule2D';
 import Molecule3D from '../components/Molecule3D';
 import { EquationLine, Formula, Notice } from '../components/ui';
 
