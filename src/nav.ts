@@ -8,6 +8,7 @@ export type PageKey =
   | 'calculateur'
   | 'tableau'
   | 'cours'
+  | 'laboratoire'
   | 'exercices'
   | 'historique'
   | 'parametres';
@@ -76,7 +77,15 @@ export const NAV_ITEMS: NavItem[] = [
     short: 'Cours',
     icon: 'cours',
     title: 'Cours de chimie',
-    subtitle: '16 leçons structurées du collège au lycée',
+    subtitle: 'Programme complet en 20 niveaux, de l’initiation au niveau universitaire',
+  },
+  {
+    key: 'laboratoire',
+    label: 'Laboratoire organique',
+    short: 'Laboratoire',
+    icon: 'visualisation',
+    title: 'Laboratoire de chimie organique',
+    subtitle: 'Construire une molécule, générer ou lire un nom IUPAC',
   },
   {
     key: 'exercices',
