@@ -1405,7 +1405,7 @@ export const LEVEL_2: Lesson[] = [
         title: 'Les trois nombres de l’orbitale',
         body: [
           'n est le nombre quantique principal (n ≥ 1) : il fixe la couche et l’énergie. ℓ, de 0 à n − 1, fixe la sous-couche : 0 = s, 1 = p, 2 = d, 3 = f. mℓ, entier de −ℓ à +ℓ, distingue les orbitales d’une même sous-couche : 1 pour s, 3 pour p, 5 pour d, 7 pour f.',
-          'Une orbitale est donc désignée par n et ℓ, par exemple 3p : n = 3, ℓ = 1, mℓ ∈ {−1, 0, +1}.
+          'Une orbitale est donc désignée par n et ℓ, par exemple 3p : n = 3, ℓ = 1, mℓ ∈ {−1, 0, +1}.',
         ],
         formula: 'ℓ = 0, 1, …, n − 1 ; mℓ = −ℓ, …, 0, …, +ℓ',
       },
