@@ -263,6 +263,45 @@ export async function resetAll(): Promise<void> {
   }
 }
 
+/* ------------------------------------------------------------------ */
+/* Suivi de l'apprentissage des leçons                                 */
+/* ------------------------------------------------------------------ */
+
+const LS_LEARNING = 'chimie-interactive:apprentissage';
+
+/** Charge le suivi pédagogique (IndexedDB, repli localStorage). */
+export async function getLearning(): Promise<LearningState> {
+  const db = await openDatabase();
+  if (!db) {
+    return readLocal<LearningState>(LS_LEARNING, emptyLearning());
+  }
+  return new Promise((resolve) => {
+    const tx = db.transaction(STORE_PROGRESS, 'readonly');
+    const request = tx.objectStore(STORE_PROGRESS).get('learning');
+    request.onsuccess = () => {
+      const value = request.result?.value as LearningState | undefined;
+      resolve(value && value.version === 1 ? value : emptyLearning());
+    };
+    request.onerror = () => resolve(emptyLearning());
+  });
+}
+
+/** Enregistre le suivi pédagogique (écriture locale uniquement). */
+export async function saveLearning(state: LearningState): Promise<void> {
+  const db = await openDatabase();
+  if (!db) {
+    writeLocal(LS_LEARNING, state);
+    return;
+  }
+  await new Promise<void>((resolve) => {
+    const tx = db.transaction(STORE_PROGRESS, 'readwrite');
+    tx.objectStore(STORE_PROGRESS).put({ key: 'learning', value: state });
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => resolve();
+    tx.onabort = () => resolve();
+  });
+}
+
 /** Paramètres utilisateur (thème, précision, animations) stockés en localStorage. */
 export interface Settings {
   theme: 'clair' | 'sombre' | 'auto';
