@@ -215,30 +215,6 @@ function variable(index: number): string {
   return `${base}${suffix}`;
 }
 
-function buildAtomRows(
-  elements: string[],
-  species: Species[],
-  coefficients: number[],
-): AtomBalanceRow[] {
-  return elements.map((symbol) => {
-    let left = 0;
-    let right = 0;
-    species.forEach((sp, i) => {
-      const count = sp.counts[symbol] ?? 0;
-      const coef = coefficients[i] ?? 0;
-      if (i < species.length) {
-        // les réactifs occupent les premières positions
-        if (i < currentReactantCount) left += count * coef;
-        else right += count * coef;
-      }
-    });
-    return { symbol, name: elementName(symbol), left, right, balanced: left === right };
-  });
-}
-
-// Variable de module utilisée uniquement pour répartir réactifs/produits dans buildAtomRows.
-let currentReactantCount = 0;
-
 /** Équilibre une équation déjà analysée. */
 export function balanceParsedEquation(equation: ParsedEquation): BalanceResult {
   const inputEquation = formatEquation(
@@ -591,6 +567,3 @@ export function checkBalance(equation: ParsedEquation, coefficients: number[]): 
 export function speciesMolarMass(counts: ElementCounts): number {
   return molarMassFromCounts(counts);
 }
-
-// `buildAtomRows` n'est conservé que pour la compatibilité interne des anciennes versions.
-void buildAtomRows;
