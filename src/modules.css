@@ -1111,3 +1111,43 @@ img, svg, canvas, video { max-width: 100%; }
 .dot-en-cours { background: var(--warn, #d97706); }
 .dot-terminee { background: var(--ok); }
 .dot-a-reviser { background: var(--info, #0284c7); }
+
+/* ---------- Laboratoire de chimie organique ------------------------------ */
+.organic-sketch {
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+  color: var(--text-soft);
+  background: var(--surface-2);
+  border-radius: var(--r-md);
+  padding: 8px;
+}
+.sketch-carbon-chain { fill: var(--primary-600, #0f766e); }
+.sketch-carbon-branch { fill: var(--text-soft); opacity: 0.85; }
+.sketch-hetero {
+  fill: var(--danger, #b91c1c);
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 700;
+}
+.sketch-locant {
+  fill: var(--primary-700, var(--primary-600));
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+}
+.organic-name {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin: 0 0 6px;
+  overflow-wrap: anywhere;
+}
+.organic-formula {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  font-size: var(--fs-sm);
+  overflow-x: auto;
+}
