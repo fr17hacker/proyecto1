@@ -641,3 +641,205 @@
   .result-banner { flex-direction: column; align-items: flex-start; }
   .equation { font-size: 0.98rem; }
 }
+
+/* ==========================================================================
+   Compatibilité et finitions des modules existants
+   (classes déjà présentes dans les pages ; la logique n’est pas modifiée)
+   ========================================================================== */
+
+/* ---------- Utilitaires partagés ---------------------------------------- */
+.lead { font-size: var(--fs-md); color: var(--text); line-height: 1.6; margin: 0 0 var(--s3); }
+.muted { color: var(--muted); }
+.small { font-size: var(--fs-sm); }
+.spacer { margin-left: auto; }
+.row { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
+.stack { display: flex; flex-direction: column; gap: var(--s3); }
+.center { text-align: center; }
+.nowrap { white-space: nowrap; }
+.mono { font-variant-numeric: tabular-nums; }
+.grow { flex: 1 1 auto; min-width: 0; }
+.empty {
+  margin: 0;
+  padding: var(--s4);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  text-align: center;
+}
+
+/* ---------- Bibliothèque de cours --------------------------------------- */
+.lesson-list { display: flex; flex-direction: column; gap: var(--s2); }
+.lesson-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: var(--s3) var(--s3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+.lesson-item .title { font-weight: 600; font-size: var(--fs-sm); line-height: 1.35; }
+.lesson-item .meta { font-size: var(--fs-xs); color: var(--muted); }
+.lesson-item:hover { border-color: var(--primary-300); background: var(--primary-50); }
+.lesson-item:active { transform: scale(.995); }
+.lesson-item.active {
+  border-color: var(--primary);
+  background: var(--primary-50);
+  box-shadow: inset 3px 0 0 var(--primary);
+}
+.lesson { display: block; }
+.lesson-section { margin-top: var(--s4); }
+.lesson-section h3 {
+  font-size: var(--fs-md);
+  margin: 0 0 var(--s2);
+  color: var(--text);
+}
+.lesson-section p { margin: 0 0 var(--s2); line-height: 1.65; }
+.lesson ul, .objectives { margin: 0 0 var(--s3); padding-left: 1.15rem; }
+.lesson li, .objectives li { margin-bottom: 6px; line-height: 1.55; }
+
+/* ---------- Exercices --------------------------------------------------- */
+.question {
+  font-size: var(--fs-lg);
+  line-height: 1.4;
+  margin: 0 0 var(--s3);
+  font-weight: 650;
+}
+.choice-list { display: flex; flex-direction: column; gap: var(--s2); margin: var(--s3) 0; }
+.choice {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s3);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  cursor: pointer;
+  transition: border-color .18s ease, background .18s ease;
+  min-height: 52px;
+}
+.choice input { width: 20px; height: 20px; accent-color: var(--primary); flex: 0 0 auto; }
+.choice span { font-size: var(--fs-sm); line-height: 1.4; }
+.choice:hover { border-color: var(--primary-300); }
+.choice.active { border-color: var(--primary); background: var(--primary-50); }
+.explanation { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 8px; }
+.explanation li { line-height: 1.6; font-size: var(--fs-sm); }
+
+/* ---------- Tableau périodique ------------------------------------------ */
+.periodic-wrap { overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+.periodic {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.element-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1px;
+  min-height: 56px;
+  padding: 6px 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+.element-cell .z { font-size: 9px; color: var(--muted); line-height: 1; }
+.element-cell .sym { font-size: 15px; font-weight: 700; line-height: 1.1; }
+.element-cell .nm { font-size: 8.5px; color: var(--muted); line-height: 1.1; text-align: center; }
+.element-cell:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+.element-cell:active { transform: scale(.97); }
+@media (max-width: 700px) {
+  .element-cell { min-height: 48px; }
+  .element-cell .nm { display: none; }
+  .element-cell .sym { font-size: 14px; }
+}
+
+/* ---------- Onglets segmentés (calculateur, visualisation) -------------- */
+.tab {
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
+}
+.tab:hover { color: var(--text); border-color: var(--primary-300); }
+.tab.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--on-primary);
+}
+
+/* ---------- Listes génériques (éléments, résultats) --------------------- */
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s3);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  font-size: var(--fs-sm);
+}
+.item .name { font-weight: 600; }
+.item .value { margin-left: auto; font-variant-numeric: tabular-nums; }
+
+/* ---------- Zone de visualisation moléculaire --------------------------- */
+.mol-canvas {
+  position: relative;
+  width: 100%;
+  min-height: 340px;
+  border-radius: var(--r-lg);
+  background:
+    radial-gradient(520px 320px at 30% 10%, var(--primary-50) 0%, transparent 65%),
+    var(--surface-2);
+  overflow: hidden;
+  touch-action: none;
+}
+@media (max-width: 700px) { .mol-canvas { min-height: 300px; } }
+.mol-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  align-items: center;
+  margin-top: var(--s3);
+}
+.mol-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+/* ---------- Réactions : saisie et résultat ------------------------------ */
+.reaction-input { font-family: var(--font-mono, ui-monospace, monospace); font-size: var(--fs-md); }
+.result-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2);
+  padding: var(--s3);
+  border-radius: var(--r-md);
+  background: var(--primary-50);
+  border: 1px solid var(--primary-200, var(--primary-300));
+}
