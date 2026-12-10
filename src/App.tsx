@@ -9,6 +9,7 @@ import Equilibrage from './pages/Equilibrage';
 import Calculateur from './pages/Calculateur';
 import TableauPeriodique from './pages/TableauPeriodique';
 import Cours from './pages/Cours';
+import Laboratoire from './pages/Laboratoire';
 import Exercices from './pages/Exercices';
 import Historique from './pages/Historique';
 import Parametres from './pages/Parametres';
@@ -27,7 +28,7 @@ const SIDEBAR_GROUPS: { title: string; keys: PageKey[] }[] = [
   { title: 'Apprendre', keys: ['accueil', 'cours', 'exercices'] },
   {
     title: 'Outils scientifiques',
-    keys: ['reactions', 'equilibrage', 'visualisation', 'calculateur', 'tableau'],
+    keys: ['reactions', 'equilibrage', 'visualisation', 'calculateur', 'tableau', 'laboratoire'],
   },
   { title: 'Mon espace', keys: ['historique', 'parametres'] },
 ];
