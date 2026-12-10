@@ -12,6 +12,10 @@ const ALL_KINDS: ExerciseKind[] = [
   'masse-molaire',
   'stoechiometrie',
   'molecule',
+  'nomenclature',
+  'chaines',
+  'groupes',
+  'isomerie',
 ];
 
 interface Answered {
@@ -127,6 +131,7 @@ export default function Exercices() {
                   <option value={1}>Découverte</option>
                   <option value={2}>Entraînement</option>
                   <option value={3}>Maîtrise</option>
+                  <option value={4}>Expert</option>
                 </select>
               </label>
             </div>
