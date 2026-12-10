@@ -318,6 +318,13 @@ button, input, select, textarea { font-family: inherit; }
 .icon-btn:hover { background: var(--surface-3); color: var(--text); border-color: var(--border-strong); }
 
 /* Contenu de page */
+#contenu {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
 .page {
   width: 100%;
   max-width: 1120px;
@@ -1224,7 +1231,8 @@ table.table th.num { text-align: right; font-variant-numeric: tabular-nums; }
   }
 
   .bottom-nav { display: none; }
-  .topbar-brand { display: none; }
+  .topbar-brand .brand-mark { display: none; }
+  .topbar-title strong { font-size: var(--fs-lg); }
   .topbar { padding: var(--s3) var(--s6); }
   .page { padding: var(--s6) var(--s6) var(--s7); gap: var(--s5); }
   .toast-host { bottom: 24px; }
