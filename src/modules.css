@@ -736,8 +736,9 @@
 .periodic-wrap { overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
 .periodic {
   display: grid;
+  grid-template-columns: repeat(18, minmax(0, 1fr));
   gap: 4px;
-  min-width: 0;
+  min-width: 720px;
 }
 .element-cell {
   display: flex;
@@ -760,10 +761,22 @@
 .element-cell .nm { font-size: 8.5px; color: var(--muted); line-height: 1.1; text-align: center; }
 .element-cell:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
 .element-cell:active { transform: scale(.97); }
+.element-cell.dim { opacity: .32; }
+.element-cell.selected {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary-300);
+  opacity: 1;
+}
+.legend { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); color: var(--muted); }
+.legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
 @media (max-width: 700px) {
+  .periodic { min-width: 660px; }
   .element-cell { min-height: 48px; }
   .element-cell .nm { display: none; }
   .element-cell .sym { font-size: 14px; }
+}
+@media (min-width: 1024px) {
+  .mol-canvas { min-height: 460px; }
 }
 
 /* ---------- Onglets segmentés (calculateur, visualisation) -------------- */
