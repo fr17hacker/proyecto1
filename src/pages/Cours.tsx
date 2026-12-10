@@ -892,9 +892,7 @@ function LessonReader({ lesson, learning, ready, update, onBack, onOpenLesson, s
 
           <section className="lesson-section">
             <h2>Introduction</h2>
-            {lesson.intro.map((paragraph) => (
-              <p key={paragraph.slice(0, 40)}>{paragraph}</p>
-            ))}
+            <p>{lesson.intro}</p>
           </section>
 
           {lesson.sections.map((section, index) => (
