@@ -125,7 +125,7 @@ describe('Calculs stœchiométriques', () => {
       0,
     );
     expect(solved.ok).toBe(true);
-    expect(solved.limiting?.formula ?? solved.limiting?.species?.formula).toBe('H2');
+    expect(solved.limiting?.formula).toBe('H2');
     expect(solved.product?.moles).toBeCloseTo(1, 3);
     expect(solved.product?.mass).toBeCloseTo(18.015, 1);
   });
@@ -194,14 +194,14 @@ describe('Modèles moléculaires', () => {
 
 describe('Exercices', () => {
   it('génère une session reproductible avec une graine', () => {
-    const first = buildSession({ count: 5, difficulty: 'facile', seed: 42 });
-    const second = buildSession({ count: 5, difficulty: 'facile', seed: 42 });
+    const first = buildSession({ count: 5, difficulty: 1, seed: 42 });
+    const second = buildSession({ count: 5, difficulty: 1, seed: 42 });
     expect(first).toHaveLength(5);
     expect(first.map((ex) => ex.id)).toEqual(second.map((ex) => ex.id));
   });
 
   it('corrige une réponse exacte et une réponse fausse', () => {
-    const session = buildSession({ count: 12, difficulty: 'facile', seed: 7 });
+    const session = buildSession({ count: 12, difficulty: 1, seed: 7 });
     const exercise = session.find((ex) => ex.input === 'nombre' && ex.answer);
     expect(exercise).toBeDefined();
     if (!exercise) return;
@@ -213,7 +213,7 @@ describe('Exercices', () => {
   });
 
   it('accepte les réponses à choix multiples par leur contenu', () => {
-    const session = buildSession({ count: 20, difficulty: 'moyen', seed: 11 });
+    const session = buildSession({ count: 20, difficulty: 2, seed: 11 });
     const qcm = session.find((ex) => ex.input === 'choix' && ex.choices && ex.correctIndex !== undefined);
     expect(qcm).toBeDefined();
     if (!qcm || !qcm.choices) return;
