@@ -10,6 +10,8 @@ import { analyzeFormula, molarMassOf, parseEquation, formatEquation } from './fo
 import { balanceEquation } from './balance';
 import { describeSpecies } from './nomenclature';
 import { frNumber } from './stoichiometry';
+import { analyzeSpec } from './organic';
+import type { SubstituentKey } from './organic';
 
 export type ExerciseKind =
   | 'qcm'
@@ -724,14 +726,25 @@ export function buildSession(options: SessionOptions): Exercise[] {
   const rand = makeRandom(options.seed ?? Date.now());
   const kinds: ExerciseKind[] = options.kinds && options.kinds.length > 0
     ? options.kinds
-    : ['qcm', 'equilibrage', 'element', 'masse-molaire', 'stoechiometrie', 'molecule'];
+    : [
+        'qcm',
+        'equilibrage',
+        'element',
+        'masse-molaire',
+        'stoechiometrie',
+        'molecule',
+        'nomenclature',
+        'chaines',
+        'groupes',
+        'isomerie',
+      ];
 
   const exercises: Exercise[] = [];
   for (let i = 0; i < options.count; i += 1) {
     const kind = kinds[i % kinds.length];
     // Difficulté progressive : début plus facile que la fin de la série.
     const step = Math.floor((i / Math.max(options.count, 1)) * 3);
-    const difficulty = Math.min(3, Math.max(1, options.difficulty + (step > 1 ? 1 : 0) - (step === 0 ? 1 : 0))) as Difficulty;
+    const difficulty = Math.min(4, Math.max(1, options.difficulty + (step > 1 ? 1 : 0) - (step === 0 ? 1 : 0))) as Difficulty;
     const index = exercises.length;
     switch (kind) {
       case 'qcm':
@@ -748,6 +761,18 @@ export function buildSession(options: SessionOptions): Exercise[] {
         break;
       case 'stoechiometrie':
         exercises.push(stoichiometryExercise(rand, difficulty, index));
+        break;
+      case 'nomenclature':
+        exercises.push(nomenclatureExercise(rand, difficulty, index));
+        break;
+      case 'chaines':
+        exercises.push(chainExercise(rand, difficulty, index));
+        break;
+      case 'groupes':
+        exercises.push(groupExercise(rand, difficulty, index));
+        break;
+      case 'isomerie':
+        exercises.push(isomerieExercise(rand, difficulty, index));
         break;
       default:
         exercises.push(moleculeExercise(rand, difficulty, index));
