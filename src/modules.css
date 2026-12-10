@@ -843,3 +843,19 @@
   background: var(--primary-50);
   border: 1px solid var(--primary-200, var(--primary-300));
 }
+
+/* ---------- Sécurité de mise en page (aucun débordement horizontal) ------ */
+html, body { max-width: 100%; overflow-x: hidden; }
+.page, .app-main, #contenu { min-width: 0; max-width: 100%; }
+.page > * { max-width: 100%; }
+img, svg, canvas, video { max-width: 100%; }
+.table-wrap, .periodic-wrap { max-width: 100%; overflow-x: auto; }
+
+@media (max-width: 1023px) {
+  #contenu {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  }
+  .bottom-nav {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
