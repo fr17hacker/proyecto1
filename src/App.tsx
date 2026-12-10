@@ -61,6 +61,8 @@ function PageContent() {
       return <TableauPeriodique />;
     case 'cours':
       return <Cours />;
+    case 'laboratoire':
+      return <Laboratoire />;
     case 'exercices':
       return <Exercices />;
     case 'historique':
