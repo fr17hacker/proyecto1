@@ -8,6 +8,9 @@
  * Aucune donnée n'est envoyée sur un serveur : tout reste sur l'appareil de l'élève.
  */
 
+import { emptyLearning } from './learning';
+import type { LearningState } from './learning';
+
 export type HistoryKind = 'reaction' | 'equilibrage' | 'calcul' | 'exercice' | 'cours' | 'element';
 
 export interface HistoryEntry {
