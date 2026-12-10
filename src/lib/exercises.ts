@@ -764,3 +764,211 @@ export function previewBalanced(equation: string): string {
   const result = balanceEquation(parsed);
   return result.ok ? result.equation : formatEquation(parsed.reactants.map((s) => s.formula), parsed.products.map((s) => s.formula));
 }
+
+/* ------------------------------------------------------------------ */
+/* Exercices avancés : chimie organique (moteur déterministe)          */
+/* ------------------------------------------------------------------ */
+
+interface SpecPool {
+  chain: number;
+  substituents: { position: number; kind: SubstituentKey }[];
+  principal?: 'aucun' | 'ol';
+  olPosition?: number;
+}
+
+const ORGANIC_POOLS: Record<Difficulty, SpecPool[]> = {
+  1: [
+    { chain: 4, substituents: [] },
+    { chain: 5, substituents: [] },
+    { chain: 6, substituents: [] },
+    { chain: 7, substituents: [] },
+  ],
+  2: [
+    { chain: 4, substituents: [{ position: 2, kind: 'methyle' }] },
+    { chain: 5, substituents: [{ position: 2, kind: 'methyle' }] },
+    { chain: 5, substituents: [{ position: 3, kind: 'methyle' }] },
+    { chain: 6, substituents: [{ position: 2, kind: 'methyle' }] },
+    { chain: 3, substituents: [{ position: 2, kind: 'chloro' }] },
+  ],
+  3: [
+    {
+      chain: 6,
+      substituents: [
+        { position: 2, kind: 'methyle' },
+        { position: 3, kind: 'methyle' },
+      ],
+    },
+    {
+      chain: 6,
+      substituents: [
+        { position: 2, kind: 'methyle' },
+        { position: 3, kind: 'ethyle' },
+      ],
+    },
+    {
+      chain: 5,
+      substituents: [
+        { position: 2, kind: 'methyle' },
+        { position: 2, kind: 'methyle' },
+      ],
+    },
+    { chain: 4, substituents: [], principal: 'ol', olPosition: 2 },
+  ],
+  4: [
+    {
+      chain: 4,
+      substituents: [
+        { position: 2, kind: 'methyle' },
+        { position: 2, kind: 'methyle' },
+        { position: 3, kind: 'methyle' },
+      ],
+    },
+    {
+      chain: 6,
+      substituents: [
+        { position: 2, kind: 'isopropyle' },
+        { position: 4, kind: 'methyle' },
+      ],
+    },
+    {
+      chain: 3,
+      substituents: [
+        { position: 2, kind: 'bromo' },
+        { position: 2, kind: 'methyle' },
+      ],
+    },
+    {
+      chain: 5,
+      substituents: [{ position: 3, kind: 'methyle' }],
+      principal: 'ol',
+      olPosition: 2,
+    },
+  ],
+};
+
+function organicSpec(rand: () => number, difficulty: Difficulty): SpecPool {
+  const pool = ORGANIC_POOLS[difficulty] ?? ORGANIC_POOLS[2];
+  return pick(rand, pool);
+}
+
+function namingSteps(report: ReturnType<typeof analyzeSpec>): string[] {
+  const steps: string[] = [];
+  steps.push(
+    `La chaîne principale la plus longue contient ${report.mainChain?.length ?? 0} carbones : le nom de base est donc un dérivé en -ane${report.groups.includes('Alcool') ? ' (terminaison -ol)' : ''}.`,
+  );
+  if (report.substituentSummary.length > 0) {
+    steps.push(`Substituants repérés : ${report.substituentSummary.join(' ; ')}.`);
+  } else {
+    steps.push('Aucune ramification : la chaîne est linéaire.');
+  }
+  steps.push(
+    'La numérotation est choisie pour donner les plus petits indices possibles au groupe principal, puis au premier substituant rencontré.',
+  );
+  steps.push(
+    'Les préfixes sont rangés par ordre alphabétique, avec di-, tri-, tétra- pour les répétitions, puis réunis avec les positions.',
+  );
+  return steps;
+}
+
+function nomenclatureExercise(rand: () => number, difficulty: Difficulty, index: number): Exercise {
+  const spec = organicSpec(rand, difficulty);
+  const report = analyzeSpec(spec);
+  const name = report.name ?? '';
+  return {
+    id: `nomenclature-${difficulty}-${index}`,
+    kind: 'nomenclature',
+    kindLabel: KIND_LABELS.nomenclature,
+    difficulty,
+    prompt: 'Nommez ce composé organique selon les règles IUPAC.',
+    instructions:
+      'Écrivez le nom complet, positions et préfixes inclus (exemple : 3-éthyl-2-méthylhexane).',
+    input: 'texte',
+    answer: name,
+    display: report.semiDeveloped,
+    explanation: [`Nom attendu : ${name}.`, ...namingSteps(report)],
+  };
+}
+
+function chainExercise(rand: () => number, difficulty: Difficulty, index: number): Exercise {
+  const spec = organicSpec(rand, difficulty);
+  const report = analyzeSpec(spec);
+  const length = report.mainChain?.length ?? 0;
+  return {
+    id: `chaines-${difficulty}-${index}`,
+    kind: 'chaines',
+    kindLabel: KIND_LABELS.chaines,
+    difficulty,
+    prompt: `Combien de carbones compte la chaîne principale du composé « ${report.name} » ?`,
+    instructions: 'Répondez par un nombre entier.',
+    input: 'nombre',
+    answer: String(length),
+    explanation: [
+      `La chaîne principale retenue par le moteur contient ${length} carbones.`,
+      'On recherche la plus longue séquence continue de carbones ; les ramifications en sont exclues.',
+      `Le nom de base correspond donc au préfixe d’un alcane à ${length} carbones.`,
+    ],
+  };
+}
+
+function groupExercise(rand: () => number, difficulty: Difficulty, index: number): Exercise {
+  const spec = organicSpec(rand, difficulty);
+  const report = analyzeSpec(spec);
+  const correct = report.groups[0] ?? 'Alcane';
+  const options = ['Alcane', 'Halogénoalcane', 'Alcool', 'Acide carboxylique'];
+  const distractors = options.filter((item) => item !== correct).slice(0, 3);
+  const choices = [...distractors];
+  const insertAt = Math.floor(rand() * (choices.length + 1));
+  choices.splice(insertAt, 0, correct);
+  return {
+    id: `groupes-${difficulty}-${index}`,
+    kind: 'groupes',
+    kindLabel: KIND_LABELS.groupes,
+    difficulty,
+    prompt: `À quelle famille appartient le composé « ${report.name} » ?`,
+    instructions: 'Choisissez la famille chimique correspondante.',
+    input: 'choix',
+    choices,
+    correctIndex: choices.indexOf(correct),
+    answer: correct,
+    explanation: [
+      `La famille est « ${correct} ».`,
+      `Groupes détectés par le moteur : ${report.groups.join(', ')}.`,
+      'Un halogène (F, Cl, Br, I) fixé sur une chaîne donne un halogénoalcane ; un groupe –OH donne un alcool ; sans hétéroatome, c’est un alcane.',
+    ],
+  };
+}
+
+/** Nombre d'isomères de constitution des alcanes acycliques (données de référence). */
+const ALKANE_ISOMERS: { carbons: number; isomers: number }[] = [
+  { carbons: 4, isomers: 2 },
+  { carbons: 5, isomers: 3 },
+  { carbons: 6, isomers: 5 },
+  { carbons: 7, isomers: 9 },
+  { carbons: 8, isomers: 18 },
+];
+
+function isomerieExercise(rand: () => number, difficulty: Difficulty, index: number): Exercise {
+  const pool = difficulty <= 2 ? ALKANE_ISOMERS.slice(0, 3) : ALKANE_ISOMERS;
+  const item = pick(rand, pool);
+  const others = ALKANE_ISOMERS.filter((entry) => entry.isomers !== item.isomers).map(
+    (entry) => entry.isomers,
+  );
+  const choices = [item.isomers, ...others.slice(0, 3)].map(String);
+  return {
+    id: `isomerie-${difficulty}-${index}`,
+    kind: 'isomerie',
+    kindLabel: KIND_LABELS.isomerie,
+    difficulty,
+    prompt: `Combien d’isomères de constitution existe-t-il pour l’alcane de formule C${item.carbons}H${2 * item.carbons + 2} ?`,
+    instructions: 'Choisissez le nombre d’isomères de constitution (squelettes différents).',
+    input: 'choix',
+    choices,
+    correctIndex: choices.indexOf(String(item.isomers)),
+    answer: String(item.isomers),
+    explanation: [
+      `Il existe ${item.isomers} isomères de constitution pour C${item.carbons}H${2 * item.carbons + 2}.`,
+      'Deux isomères de constitution ont la même formule brute mais des enchaînements d’atomes différents.',
+      'On les énumère en allongeant la chaîne principale, puis en déplaçant les ramifications jusqu’à épuisement des squelettes distincts.',
+    ],
+  };
+}
