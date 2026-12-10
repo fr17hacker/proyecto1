@@ -521,6 +521,8 @@ export interface LayoutNode {
   y: number;
   label: string;
   element: string;
+  /** Indice du carbone dans le graphe (undefined pour un hétéroatome). */
+  carbon?: number;
 }
 
 export interface LayoutBond {
@@ -600,11 +602,12 @@ export function layoutGraph(graph: OrganicGraph, chain?: number[]): Layout {
     if (!point || !base) continue;
     bonds.push({ x1: base.x + shiftX, y1: base.y + shiftY, x2: point.x + shiftX, y2: point.y + shiftY });
   }
-  const carbonNodes: LayoutNode[] = [...positions.entries()].map(([, point]) => ({
+  const carbonNodes: LayoutNode[] = [...positions.entries()].map(([carbon, point]) => ({
     x: point.x + shiftX,
     y: point.y + shiftY,
     label: '',
     element: 'C',
+    carbon,
   }));
   const shiftedHetero = nodes.map((node) => ({ ...node, x: node.x + shiftX, y: node.y + shiftY }));
   const width = Math.max(...all.map((point) => point.x + shiftX)) + 60;
