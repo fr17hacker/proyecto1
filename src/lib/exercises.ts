@@ -17,9 +17,13 @@ export type ExerciseKind =
   | 'element'
   | 'masse-molaire'
   | 'stoechiometrie'
-  | 'molecule';
+  | 'molecule'
+  | 'nomenclature'
+  | 'chaines'
+  | 'groupes'
+  | 'isomerie';
 
-export type Difficulty = 1 | 2 | 3;
+export type Difficulty = 1 | 2 | 3 | 4;
 
 export interface Exercise {
   id: string;
@@ -49,12 +53,17 @@ export const KIND_LABELS: Record<ExerciseKind, string> = {
   'masse-molaire': 'Masse molaire',
   stoechiometrie: 'Stœchiométrie',
   molecule: 'Molécules',
+  nomenclature: 'Nomenclature IUPAC',
+  chaines: 'Chaînes carbonées',
+  groupes: 'Groupes fonctionnels',
+  isomerie: 'Isomérie',
 };
 
 export const DIFFICULTY_LABELS: Record<Difficulty, string> = {
   1: 'Découverte',
   2: 'Entraînement',
   3: 'Maîtrise',
+  4: 'Expert',
 };
 
 /** Générateur pseudo-aléatoire déterministe (mulberry32). */
@@ -640,6 +649,19 @@ export function checkAnswer(exercise: Exercise, raw: string): CheckOutcome {
       feedback:
         `Votre valeur (${frNumber(value, 4)}) n’est pas correcte ; la réponse attendue est ${frNumber(expected, 4)}. ` +
         exercise.explanation.join(' '),
+    };
+  }
+
+  // Réponse rédigée (nom IUPAC, famille de composé) : comparaison normalisée.
+  if (exercise.input === 'texte') {
+    const squash = (value: string) => normalizeText(value).replace(/[\s-]/g, '');
+    if (squash(raw) === squash(exercise.answer ?? '')) {
+      return { correct: true, feedback: 'Exact ! ' + exercise.explanation[0] };
+    }
+    return {
+      correct: false,
+      feedback:
+        `Réponse attendue : « ${exercise.answer} ». ` + exercise.explanation.join(' '),
     };
   }
 
